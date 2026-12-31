@@ -3,6 +3,9 @@ var selectedDate
 var dateElement=document.getElementById("date")
 var loginstatus=false
 var total
+var discount
+var membership=false
+var sub
 document.addEventListener("DOMContentLoaded", function (){
   
   
@@ -171,26 +174,48 @@ function add(service_name,service_price) {
 }
 
 function subtotal(){
-  var parent=document.getElementById("subtotal")
-  console.log(parent)
-  parent.innerHTML=""
-  total=0
-  Object.entries(services.service).forEach(([name,price])=>{
-    console.log(name+"=>"+price)
-    var subtotal_card=document.createElement("div")
-    subtotal_card.innerHTML="<h3>"+name+"</h3> <span>₹"+price+"</span>"
-    subtotal_card.id="subtotal_card"
-    parent.appendChild(subtotal_card)
-    total+=price
-    
-  })
-  var totaldiv = document.createElement("div")
-totaldiv.id = "totaldiv"
-totaldiv.innerHTML = "<h2> Total</h2><span>₹" + total + "</span>"
-console.log(total)
-parent.appendChild(totaldiv)
-}
+  var parent = document.getElementById("subtotal");
+  parent.innerHTML = "";
+  
+  // 1. Pehle bina discount ke total nikaalo
+  var rawTotal = 0;
+  Object.entries(services.service).forEach(([name, price])=>{
+    var subtotal_card = document.createElement("div");
+    subtotal_card.innerHTML = "<h3>"+name+"</h3> <span>₹"+price+"</span>";
+    subtotal_card.id = "subtotal_card";
+    parent.appendChild(subtotal_card);
+    rawTotal += price;
+  });
 
+  // 2. Ab membership check karo
+  db.collection("Users").doc(email).get().then((data)=>{
+    var info = data.data();
+    var finalDiscount = 0;
+
+    if(info && info.membership && info.validity){
+      var today = new Date();
+      today.setHours(0,0,0,0);
+      var validity = new Date(info.validity);
+      validity.setHours(0,0,0,0);
+
+      if(validity >= today){
+        console.log("discount available");
+        finalDiscount = parseFloat(info.discount) || 0;
+      }
+    }
+
+    // 3. Discount EK BAAR lagao, loop ke bahar
+    total = rawTotal - (rawTotal * finalDiscount / 100);
+    discount = finalDiscount;
+
+    console.log("Raw: " + rawTotal + " Discount: " + finalDiscount + "% Total: " + total);
+
+    var totaldiv = document.createElement("div");
+    totaldiv.id = "totaldiv";
+    totaldiv.innerHTML = "<h2> Sub-Total</h2><span>₹" + rawTotal + "</span><br><h2> Discount: " + finalDiscount + "%</h2><h2> Total: ₹" + total + "</h2>";
+    parent.appendChild(totaldiv);
+  });
+}
 dateElement.addEventListener("input",(e)=>{
   selectedDate=e.target.value
   console.log(selectedDate)

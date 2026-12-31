@@ -18,7 +18,7 @@ body{
 .navbar a{ color:#aaa; text-decoration:none; font-size:13px; }
 
 .container{ 
-  display:flex; 
+  display:block; 
   justify-content:center; 
   padding:30px 15px; 
 }
@@ -27,7 +27,7 @@ body{
   border:1px solid #222; 
   border-radius:16px;
   padding:22px; 
-  width:100%; 
+  width:80%; 
   max-width:520px;
 }
 .card h3{ margin:0 0 18px 0; color:#ff6a00; }
@@ -69,4 +69,35 @@ body{
 
 @media(max-width:600px){ 
   .row{ flex-direction:column; } 
+}
+#search{
+  width: 90%;
+  border-radius: 20px;
+  border: 2px solid #ff6a00;
+  background-color: #0a0a0a;
+  color: #ff7a1a;
+}
+#search:hover{
+  box-shadow: 20px #ff6a00;
+}
+#search:focus{
+  box-shadow: 0 0  20px #ff6a00;
+  width:100%;
+}
+
+#data-body{
+  background-color: #1B1B1B;
+  min-height: 300px;
+  width: 85%;
+  margin: 3%;
+  padding: 3%;
+  border-radius: 8px;
+  border: 1px solid #535353;
+}
+#search-button{
+  border-radius: 20px;
+  color: #fff;
+  background:#ff6a00;
+  border: none;
+  font-size: 18px;
 }

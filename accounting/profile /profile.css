@@ -193,3 +193,120 @@
   padding: 10px;
   margin: 10px;
 }
+.membership-cards{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.membership-card{
+    width: 285px;
+    padding: 22px;
+    border-radius: 16px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    margin-top: 8px;
+}
+
+.membership-card .tag{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.membership-card h4{
+    margin: 12px 0 5px;
+    font-size: 22px;
+}
+
+.price h2{
+    margin: 5px 0;
+    font-size: 32px;
+}
+
+.price small{
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.off{
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #000;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.membership-card ul{
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-size: 14px;
+    line-height: 26px;
+}
+
+.example{
+    background: rgba(255,255,255,0.7);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.membership-card button{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 5px;
+    color: #fff;
+}
+
+/* SILVER - Grey */
+.silver{
+    background: linear-gradient(160deg,#f2f2f2,#c0c0c0);
+    border: 2px solid #a8a8a8;
+    color: #000;
+}
+.silver .tag, .btn-silver{
+    background: #6e7b8b;
+}
+
+/* GOLD - Golden */
+.gold{
+    background: linear-gradient(160deg,#fff3b0,#ffc107,#ff9d00);
+    border: 2px solid #e6a800;
+    transform: scale(1.05);
+}
+.gold .tag, .btn-gold{
+    background: #b8860b;
+}
+
+/* PLATINUM - Dark Shiny */
+.platinum{
+    background: linear-gradient(160deg,#2c3e50,#00c6ff,#2c3e50);
+    border: 2px solid #00c6ff;
+    color: #fff;
+}
+.platinum .tag, .btn-platinum{
+    background: #00b7ff;
+}
+.platinum h2, .platinum h4{
+    color: #fff;
+}
+
+.popular{
+    box-shadow: 0 15px 30px rgba(255,170,0,0.45);
+}

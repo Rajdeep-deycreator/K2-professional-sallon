@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     retriveService()
     retrivePreviousService()
+    retrieveMembership()
 
 });
 
@@ -72,4 +73,25 @@ function retrivePreviousService(){
         console.log(error.message)
     })
 }
-
+function retrieveMembership () {
+    db.collection("Users").doc(email).get().then((data)=>{
+        var membership=data.data().membership 
+        if (membership != "undefined"){
+            var validity=data.data().validity 
+            var validitydate= new Date(validity)
+            validitydate.setHours(0,0,0,0)
+            var today= new Date
+            today.setHours(0,0,0,0)
+            console.log( "validity "+validitydate+" today "+today)
+            if(today<=validitydate){
+                var parentCard=document.getElementById("membershipCards")
+                parentCard.innerHTML="<div class='membership-card "+membership+"'><h4> Active Membership</h4><h5><ul><li>Current Plan: <span class='tag'>"+membership+"<li> Valit till: "+validity+"<li>status: Active <li> Discount Rate:"+data.data().discount+"% </ul></h5></div>"
+            } 
+            else{
+                console.log("expired")
+                var parentCard=document.getElementById("membershipCards")
+                parentCard.innerHTML+="<h2>Past Membership</h4><div class='membership-card "+membership+"'><h4> Active Membership</h4><h5><ul><li>Current Plan: <span class='tag'>"+membership+"<li> Valit till: "+validity+"<li>status: Active <li> Discount Rate:"+data.data().discount+"% </ul></h5></div>"
+            }
+    }
+    })
+}

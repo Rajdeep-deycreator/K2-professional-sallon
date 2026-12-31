@@ -167,7 +167,7 @@ h3{ color:#ff6600}
 #totaldiv{
   margin-top: auto;
   background: #ff6600;
-  display: flex;
+  display: block;
   justify-content: space-between;
   padding: 8px 0;
   align-items: center;
