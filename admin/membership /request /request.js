@@ -1,8 +1,9 @@
 var search = document.getElementById("search");
 var container=document.getElementById("data-body")
+var email
 search.addEventListener("keydown", function (event){
   if(event.key === "Enter"){
-    var email = search.value.trim().toLowerCase(); // email hamesha lower
+     email = search.value.trim().toLowerCase(); // email hamesha lower
     
     if(email === "") return;
 
